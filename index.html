@@ -72,13 +72,22 @@ footer{text-align:center;color:#8590a5;font-size:12px;padding:35px}
    playedThisVisit=true;
    setState('ok','¡Plin! Sonido activado. Puedes silenciarlo cuando quieras.','♫ Silenciar sonido');
  }
- async function attemptAutoplay(){
+ function attemptAutoplay(){
    if(muted){setState('muted','El sonido está desactivado en este dispositivo.','♫ Activar sonido Plin');return;}
    try {
-     await playPlin();
-     if(!playedThisVisit) throw new Error('Autoplay bloqueado');
-   } catch(e) {
+     const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+     if(!AudioContextClass) throw new Error('Web Audio no está disponible');
+     if(!ctx) ctx=new AudioContextClass();
+     if(ctx.state==='running'){playTone();return;}
+     // Si está suspendido, intentamos reanudarlo, pero no esperamos:
+     // algunos navegadores dejan esa promesa pendiente hasta un gesto del usuario.
+     const resumeAttempt=ctx.resume();
      setState('blocked','Tu navegador bloqueó el sonido automático. Toca el botón para escuchar el Plin.','♫ Activar sonido Plin');
+     resumeAttempt.then(()=>{
+       if(!muted && !playedThisVisit && ctx.state==='running') playTone();
+     }).catch(()=>{});
+   } catch(e) {
+     setState('blocked','Este navegador no permite sonido automático. Toca para escuchar el Plin.','♫ Activar sonido Plin');
    }
  }
  button.addEventListener('click',async()=>{
