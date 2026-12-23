@@ -441,6 +441,11 @@
     link.click();
   });
 
+  $("printBtn").addEventListener("click", () => {
+    if (!currentLink) return;
+    window.print();
+  });
+
   $("copyLinkBtn").addEventListener("click", async () => {
     if (!currentLink) return;
     try {
