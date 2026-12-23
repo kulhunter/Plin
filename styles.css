@@ -44,3 +44,79 @@ body.simple-home{background:#f4f6fb;font-size:18px;line-height:1.5}
 
 /* Ajustes finales de legibilidad para la portada simplificada */
 body.simple-home{background:#f4f6fb;font-size:18px;line-height:1.5}.simple-header{max-width:760px;margin:0 auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;background:transparent;border:0}.simple-header .brand{font-size:34px}.free-label{font-size:14px;font-weight:800;letter-spacing:1px;color:#176b45;background:#e2f5eb;padding:8px 14px;border-radius:30px}.simple-main{width:min(100% - 32px,620px);margin:24px auto 38px}.simple-intro{text-align:center;margin:0 auto 25px}.simple-intro h1{font-size:clamp(36px,7vw,52px);line-height:1.12;letter-spacing:-1.8px;margin:0 0 14px;color:#101a3a}.simple-intro h1 span{color:#405cff}.simple-intro p{font-size:20px;line-height:1.45;color:#45516b;margin:0 auto;max-width:530px}.simple-panel{padding:30px;border-radius:22px;box-shadow:0 12px 38px #14244d12}.simple-panel-heading{margin-bottom:18px}.simple-panel-heading h2{font-size:27px;margin:0;color:#101a3a}.simple-panel-heading p{font-size:17px;color:#59657e;margin:4px 0 0}.simple-panel form label{font-size:17px;margin:18px 0 8px;color:#17213a}.simple-panel input,.simple-panel select{height:58px;font-size:18px;border:2px solid #d6ddeb;border-radius:12px;padding:0 15px}.simple-panel input:focus,.simple-panel select:focus{outline:3px solid #cbd4ff;border-color:#405cff}.simple-panel .primary{min-height:64px;font-size:20px;border-radius:13px;margin-top:25px}.simple-privacy{font-size:15px!important;line-height:1.5;color:#59657e;text-align:center;margin:14px 0 0}.simple-warning{font-size:15px;line-height:1.55;color:#4d5870;text-align:center;max-width:550px;margin:22px auto 0}.simple-footer{text-align:center;background:transparent;border:0;padding:10px 18px 30px;color:#66718a;font-size:14px}.simple-panel .result{margin-top:22px;padding-top:22px}.simple-panel .result-head h2{font-size:25px;margin:0}.simple-panel .result-head p{font-size:16px;line-height:1.4}.simple-panel .text-button{font-size:15px;white-space:nowrap}.simple-panel .qr-preview{padding:18px;margin:20px auto}.simple-panel .qr-preview small{font-size:13px;font-weight:800;letter-spacing:1.5px}@media(max-width:600px){.simple-header{padding:13px 17px}.simple-main{margin:16px auto 28px}.simple-intro{margin-bottom:20px}.simple-intro h1{font-size:37px}.simple-intro p{font-size:18px}.simple-panel{padding:22px 18px}.simple-panel-heading h2{font-size:25px}.simple-panel form label{font-size:17px}.simple-panel input,.simple-panel select{height:58px;font-size:17px}.simple-panel .primary{font-size:19px;min-height:62px}.simple-panel .result-head{align-items:flex-start;gap:10px}}
+
+/* Plin 2.0 — formulario accesible y responsive */
+[hidden]{display:none!important}
+body.simple-home{min-height:100vh;background:#f3f6fc;color:#15213d;font-size:18px;line-height:1.5}
+.simple-header{max-width:780px;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;background:transparent;border:0}
+.simple-header .brand{font-size:34px}
+.free-label{font-size:12px;font-weight:800;letter-spacing:.7px;color:#176b45;background:#e2f5eb;padding:9px 13px;border-radius:30px}
+.simple-main{width:min(100% - 30px,640px);margin:24px auto 36px}
+.simple-intro{text-align:center;margin:0 auto 25px}
+.simple-intro h1{font-size:clamp(36px,7vw,52px);line-height:1.1;letter-spacing:-1.7px;margin:0 0 13px;color:#101a3a}
+.simple-intro h1 span{color:#405cff}
+.simple-intro p{font-size:19px;line-height:1.45;color:#45516b;margin:0 auto;max-width:530px}
+.simple-panel{padding:30px;border-radius:22px;box-shadow:0 12px 38px #14244d12}
+.simple-panel-heading{margin-bottom:20px}
+.simple-panel-heading h2{font-size:26px;margin:0;color:#101a3a}
+.simple-panel-heading p{font-size:17px;color:#59657e;margin:4px 0 0}
+.simple-panel form label{display:block;font-size:17px;font-weight:700;margin:19px 0 7px;color:#17213a}
+.simple-panel input,.simple-panel select{display:block;width:100%;height:58px;font-size:18px;border:2px solid #d6ddeb;border-radius:12px;padding:0 15px;background:#fff;color:#15213d}
+.simple-panel input:focus,.simple-panel select:focus{outline:3px solid #cbd4ff;border-color:#405cff}
+.simple-panel input[readonly],.simple-panel input.autofilled{background:#edf3ff;color:#233c85;font-weight:700}
+.field-help{display:block;font-size:14px;line-height:1.4;color:#68748c;margin:7px 2px 0}
+.optional{font-size:14px;font-weight:500;color:#7b8498}
+.simple-panel .primary{display:block;width:100%;min-height:62px;font-size:20px;border-radius:13px;margin-top:25px}
+.simple-panel .primary:disabled{opacity:.7;cursor:wait}
+.simple-privacy{font-size:14px!important;line-height:1.5;color:#59657e;text-align:center;margin:14px 0 0}
+.form-error{background:#fff0f0;color:#9a2525;border:1px solid #ffd0d0;border-radius:10px;padding:12px 14px;font-size:15px;margin:16px 0 0}
+.simple-warning{font-size:15px;line-height:1.55;color:#4d5870;text-align:center;max-width:550px;margin:22px auto 0}
+.simple-warning strong{color:#293754}
+.simple-footer{text-align:center;background:transparent;border:0;padding:10px 18px 30px;color:#66718a;font-size:14px}
+.simple-panel .result{margin-top:22px;padding-top:22px}
+.simple-panel .result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.simple-panel .result-head h2{font-size:25px;margin:0}
+.simple-panel .result-head p{font-size:16px;line-height:1.4;margin:4px 0 0;color:#59657e}
+.simple-panel .text-button{font-size:15px;white-space:nowrap;border:0;background:#eef1ff;border-radius:9px;padding:10px 13px;color:#334bcc;font-weight:700}
+.simple-panel .qr-preview{padding:18px;margin:20px auto;width:fit-content;max-width:100%;background:white;border:1px solid #e3e8f2;border-radius:16px;text-align:center}
+.simple-panel .qr-preview img,.simple-panel .qr-preview canvas{display:block;max-width:100%;height:auto;margin:auto}
+.simple-panel .qr-preview small{display:block;font-size:13px;font-weight:800;letter-spacing:1.5px;color:#66718a;margin-top:8px}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result-actions .primary{grid-column:1/-1;margin-top:0}
+.result-actions .secondary{min-height:52px;border:1.5px solid #d7deed;border-radius:12px;background:#fff;color:#24345c;font:700 15px 'DM Sans',Arial,sans-serif;cursor:pointer;padding:10px}
+.result-actions .secondary:active{background:#eef1ff}
+.transfer-page{min-height:100vh;padding:24px 14px;display:grid;place-items:center;background:#f3f6fc}
+.transfer-card{width:min(100%,560px);background:white;border:1px solid #e3e8f2;border-radius:22px;padding:28px;box-shadow:0 15px 50px #14244d12}
+.transfer-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#101a3a;font-size:27px;margin-bottom:24px}
+.transfer-brand span{color:#405cff}
+.transfer-card h1{font-size:35px;letter-spacing:-1px;margin:12px 0}
+.transfer-card .lead{font-size:16px;line-height:1.5;color:#59657e}
+.transfer-fields{border:1px solid #e3e8f2;border-radius:14px;overflow:hidden;margin:22px 0}
+.transfer-fields .field{padding:14px 16px;border-bottom:1px solid #e3e8f2;overflow-wrap:anywhere}
+.transfer-fields .field:last-child{border:0}
+.transfer-fields .field small{display:block;color:#65708a;font-size:13px;margin-bottom:3px}
+.transfer-fields .field strong{font-size:18px;color:#15213d}
+.transfer-card .primary{width:100%;min-height:58px;border:0;border-radius:12px;background:#405cff;color:white;font:700 17px 'DM Sans',Arial,sans-serif;cursor:pointer;margin-top:10px}
+.transfer-card .form-note{font-size:14px;color:#59657e;line-height:1.5;margin:12px 0}
+.transfer-warning{background:#fff8e8;color:#72520d;padding:14px;border-radius:10px;font-size:14px;line-height:1.5;margin-top:20px}
+.mini-brand{text-align:center;color:#8790a4;font-size:12px;margin-top:24px}
+.mini-brand b{color:#405cff}
+@media(max-width:600px){
+  .simple-header{padding:12px 15px}
+  .simple-header .brand{font-size:31px}
+  .free-label{font-size:10px;padding:8px 10px}
+  .simple-main{margin:16px auto 28px}
+  .simple-intro{margin-bottom:19px}
+  .simple-intro h1{font-size:37px}
+  .simple-intro p{font-size:17px}
+  .simple-panel{padding:22px 18px}
+  .simple-panel-heading h2{font-size:23px}
+  .simple-panel form label{font-size:16px}
+  .simple-panel input,.simple-panel select{height:56px;font-size:17px}
+  .simple-panel .primary{font-size:19px;min-height:60px}
+  .simple-panel .result-head{align-items:flex-start;gap:8px}
+  .result-actions{grid-template-columns:1fr}
+  .result-actions .primary{grid-column:auto}
+  .transfer-card{padding:23px 18px}
+  .transfer-card h1{font-size:31px}
+}
