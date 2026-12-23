@@ -80,20 +80,35 @@
     return body.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + dv;
   }
 
-  function isCuentaRut() {
-    return $("bank").value === "BancoEstado" && $("accountType").value === "CuentaRUT";
+  function getAutoAccountRule() {
+    const bank = $("bank").value;
+    const type = $("accountType").value;
+    if (bank === "BancoEstado" && type === "CuentaRUT") {
+      return { prefix: "", help: "CuentaRUT usa tu RUT sin el dígito verificador. Lo completamos automáticamente." };
+    }
+    if (bank === "MACH" && type === "Cuenta vista") {
+      return { prefix: "7770", help: "MACH prepago: el número se forma con 7770 + tu RUT sin dígito verificador." };
+    }
+    if (bank === "MACH" && type === "Cuenta corriente") {
+      return { prefix: "7779", help: "MACH corriente: el número se forma con 7779 + tu RUT sin dígito verificador." };
+    }
+    if (bank === "Santander Más Lucas" && type === "Cuenta vista") {
+      return { prefix: "56", help: "Más Lucas: el número se forma con 56 + tu RUT sin dígito verificador." };
+    }
+    return null;
   }
 
   function updateCuentaRut() {
     const account = $("account");
     const help = $("accountHelp");
-    if (isCuentaRut()) {
+    const rule = getAutoAccountRule();
+    if (rule) {
       const raw = cleanRut($("rut").value);
       const body = raw.length > 1 ? raw.slice(0, -1) : "";
-      account.value = body;
+      account.value = rule.prefix + body;
       account.readOnly = true;
       account.classList.add("autofilled");
-      help.textContent = "CuentaRUT usa tu RUT sin el dígito verificador. Lo completamos automáticamente.";
+      help.textContent = rule.help + " Revisa el dato en la app antes de compartirlo.";
     } else {
       if (account.readOnly) account.value = "";
       account.readOnly = false;
@@ -113,6 +128,9 @@
       $("accountType").value = "CuentaRUT";
     } else if ($("bank").value !== "BancoEstado" && $("accountType").value === "CuentaRUT") {
       $("accountType").value = "";
+    }
+    if ($("bank").value === "Santander Más Lucas") {
+      $("accountType").value = "Cuenta vista";
     }
     updateConditionalFields();
   });
