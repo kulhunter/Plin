@@ -6,6 +6,7 @@
   if (!form) return;
 
   const QR_LIBS = [
+    "assets/qrcode.min.js",
     "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
     "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js",
     "https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js"
