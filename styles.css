@@ -120,3 +120,21 @@ body.simple-home{min-height:100vh;background:#f3f6fc;color:#15213d;font-size:18p
   .transfer-card{padding:23px 18px}
   .transfer-card h1{font-size:31px}
 }
+
+
+/* Impresión térmica: deja únicamente el QR en alto contraste */
+@media print {
+  @page { margin: 3mm; }
+  html, body { width: 100%; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body * { visibility: hidden !important; }
+  #generator, #generator * { visibility: visible !important; }
+  .simple-header, .simple-intro, .simple-warning, .simple-footer,
+  #bankForm, .result-head, .result-actions, #resultStatus { display: none !important; }
+  .simple-main { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  #generator { display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: #fff !important; }
+  #result { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  .qr-preview { display: block !important; width: 100% !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
+  #qrCode { display: block !important; width: 48mm !important; height: 48mm !important; margin: 0 auto !important; }
+  #qrCode img, #qrCode canvas { display: block !important; width: 48mm !important; height: 48mm !important; max-width: none !important; image-rendering: pixelated; }
+  .qr-preview small { display: block !important; margin-top: 2mm !important; color: #000 !important; font-size: 9pt !important; text-align: center !important; }
+}
