@@ -167,7 +167,7 @@
     const unlabelled = [];
     const labels = {
       titular: "holder", nombredeltitular: "holder", nombre: "holder",
-      rut: "rut", banco: "bank", bancoo: "bank", bancoinstitucion: "bank",
+      rut: "rut", banco: "bank", bancoo: "bank", bancoinstitucion: "bank", bancooinstitucion: "bank",
       institucion: "bank", tipodecuenta: "type", tipo: "type",
       numerodecuenta: "account", cuenta: "account", correo: "email",
       correoelectronico: "email", email: "email"
