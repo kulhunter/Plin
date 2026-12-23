@@ -113,11 +113,16 @@
       if (account.readOnly) account.value = "";
       account.readOnly = false;
       account.classList.remove("autofilled");
-      help.textContent = "Lo encuentras en la app de tu banco, en los datos de tu cuenta. No uses el número de tu tarjeta.";
+      help.textContent = $("bank").value === "MACH"
+        ? "MACH prepago: elige Cuenta vista. MACH corriente: elige Cuenta corriente. No uses el número de tu tarjeta."
+        : "Lo encuentras en la app de tu banco, en los datos de tu cuenta. No uses el número de tu tarjeta.";
     }
   }
 
   function updateConditionalFields() {
+    if ($("bank").value === "MACH" && $("accountType").value === "Cuenta prepago") {
+      $("accountType").value = "Cuenta vista";
+    }
     $("customBankWrap").hidden = $("bank").value !== "Otra institución";
     $("customTypeWrap").hidden = $("accountType").value !== "Otra";
     updateCuentaRut();
