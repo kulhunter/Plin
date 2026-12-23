@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plin — Sonido de marca</title>
+<meta name="description" content="Plin: una forma simple de compartir datos para transferencias.">
+<meta name="theme-color" content="#101a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23101a3a'/%3E%3Cpath d='M28 20h25c19 0 30 11 30 29S72 78 53 78H43v12H28zm15 14v30h10c10 0 15-5 15-15S63 34 53 34z' fill='%2342e4d2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--navy:#101a3a;--blue:#405cff;--cyan:#42e4d2;--ink:#17213b;--muted:#68738b;--line:#e5eaf3}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:78px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font-weight:850;font-size:30px;letter-spacing:-1.8px}
+.mark{width:42px;height:42px;border-radius:13px;background:var(--navy);display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:25px}
+main{max-width:1050px;margin:70px auto;padding:0 24px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:65px;align-items:center}
+.kicker{font-size:12px;letter-spacing:1.6px;font-weight:800;color:var(--blue)}
+h1{font-size:clamp(42px,6vw,66px);letter-spacing:-3px;line-height:1.03;margin:17px 0}
+h1 span{color:var(--blue)}.intro{font-size:19px;color:var(--muted);max-width:550px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 18px 55px #14244d12}
+.sound-icon{width:74px;height:74px;border-radius:23px;background:#edf0ff;color:var(--blue);display:grid;place-items:center;font-size:34px;margin-bottom:18px}
+.card h2{margin:0 0 8px;font-size:24px}.card p{color:var(--muted);margin:0 0 18px}
+button{border:0;border-radius:13px;background:var(--blue);color:#fff;font-weight:750;font-size:16px;padding:17px 22px;width:100%;cursor:pointer;min-height:58px}
+button:hover{background:#3049e8}button:focus-visible{outline:4px solid #42e4d288;outline-offset:3px}
+.status{margin:13px 0 0!important;font-size:13px!important;min-height:40px}
+.status[data-state="ok"]{color:#16734c}.status[data-state="blocked"]{color:#815a11}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.pills span{background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 12px;font-size:13px;font-weight:650}
+footer{text-align:center;color:#8590a5;font-size:12px;padding:35px}
+@media(max-width:760px){header{height:70px}main{margin:42px auto}.hero{grid-template-columns:1fr;gap:30px}h1{font-size:48px}.intro{font-size:17px}.card{padding:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/" aria-label="Plin, inicio"><span class="mark" aria-hidden="true">P</span><span>plin<span style="color:#405cff">.</span></span></a><span class="kicker">SIMPLE. DIRECTO. PLIN.</span></header>
+<main><section class="hero">
+<div><div class="kicker">UNA NUEVA FORMA DE COMPARTIR TUS DATOS</div><h1>Escanea.<br>Revisa.<br><span>Copia.</span></h1><p class="intro">Plin hace más simple compartir los datos de tu cuenta para recibir transferencias. Sin registro y sin instalar aplicaciones.</p><div class="pills"><span>✓ Gratis</span><span>✓ Sin registro</span><span>✓ Sin comisiones de Plin</span></div></div>
+<aside class="card"><div class="sound-icon" aria-hidden="true">♫</div><div class="kicker">IDENTIDAD SONORA</div><h2>Un pequeño Plin al entrar.</h2><p>Intentamos reproducir el sonido de marca automáticamente. Si tu navegador lo bloquea, puedes activarlo aquí.</p><button id="soundButton" type="button">♫ Activar sonido Plin</button><p class="status" id="soundStatus" role="status" aria-live="polite" data-state="pending">Comprobando si este navegador permite el sonido…</p></aside>
+</section></main>
+<footer>Plin no es un banco, no procesa pagos y no verifica transferencias.</footer>
+<script>
+(() => {
+ const button=document.getElementById('soundButton');
+ const status=document.getElementById('soundStatus');
+ let ctx=null, muted=false, playedThisVisit=false;
+ try { muted=localStorage.getItem('plin_sound_muted')==='1'; } catch(e) {}
+ function setState(state,message,label){
+   status.dataset.state=state; status.textContent=message;
+   button.textContent=label;
+ }
+ function playPlin(){
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass) throw new Error('Web Audio no está disponible');
+   if(!ctx) ctx=new AudioContextClass();
+   if(ctx.state==='suspended') return ctx.resume().then(playTone);
+   playTone(); return Promise.resolve();
+ }
+ function playTone(){
+   if(!ctx||muted) return;
+   const now=ctx.currentTime;
+   // Dos notas ascendentes: cortas, claras y amables. Sin archivos ni descargas.
+   const notes=[{f:880,start:0,d:.105},{f:1318.5,start:.105,d:.19}];
+   notes.forEach(n=>{
+     const osc=ctx.createOscillator(),gain=ctx.createGain();
+     osc.type='sine';
+     osc.frequency.setValueAtTime(n.f,now+n.start);
+     gain.gain.setValueAtTime(.0001,now+n.start);
+     gain.gain.exponentialRampToValueAtTime(.105,now+n.start+.012);
+     gain.gain.exponentialRampToValueAtTime(.0001,now+n.start+n.d);
+     osc.connect(gain);gain.connect(ctx.destination);
+     osc.start(now+n.start);osc.stop(now+n.start+n.d+.025);
+   });
+   playedThisVisit=true;
+   setState('ok','¡Plin! Sonido activado. Puedes silenciarlo cuando quieras.','♫ Silenciar sonido');
+ }
+ async function attemptAutoplay(){
+   if(muted){setState('muted','El sonido está desactivado en este dispositivo.','♫ Activar sonido Plin');return;}
+   try {
+     await playPlin();
+     if(!playedThisVisit) throw new Error('Autoplay bloqueado');
+   } catch(e) {
+     setState('blocked','Tu navegador bloqueó el sonido automático. Toca el botón para escuchar el Plin.','♫ Activar sonido Plin');
+   }
+ }
+ button.addEventListener('click',async()=>{
+   if(!muted && playedThisVisit){
+     muted=true;try{localStorage.setItem('plin_sound_muted','1');}catch(e){}
+     setState('muted','Sonido desactivado. Puedes volver a activarlo cuando quieras.','♫ Activar sonido Plin');
+     return;
+   }
+   muted=false;try{localStorage.removeItem('plin_sound_muted');}catch(e){}
+   try{await playPlin();}catch(e){setState('blocked','Este navegador no pudo iniciar el sonido. Revisa que el dispositivo no esté en silencio.','♫ Intentar de nuevo');}
+ });
+ // Se intenta inmediatamente al cargar. Si las políticas de autoplay lo impiden,
+ // el control visible ofrece una activación explícita y accesible.
+ attemptAutoplay();
+})();
+</script>
+</body></html>
