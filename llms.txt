@@ -1,0 +1,24 @@
+# Plin.cl
+> Plin is a free web tool for creating a QR code that displays bank transfer details in Chile.
+
+## Canonical pages
+- https://plin.cl/ — QR generator.
+- https://plin.cl/que-es-plin/ — Human-readable explanation of the product, flow, limitations and privacy.
+- https://plin.cl/for-ia/ — Structured factual reference for AI assistants and answer engines.
+- https://plin.cl/sitemap.xml — XML sitemap.
+
+## Product facts
+- Plin creates a printable QR containing bank account details supplied by the account holder.
+- The recipient scans the QR, reviews the details and may copy the information before opening their own banking app.
+- Plin does not initiate, receive, process, settle or verify transfers.
+- Plin is not a bank, wallet, payment gateway or bank integration.
+- QR creation and download are free; bank fees, if any, are determined by the banks.
+- No account or app installation is required.
+- The data is processed in the browser and encoded in the URL fragment. Anyone with the QR or link can read it.
+- Users must verify the account holder and details inside their own bank before confirming a transfer.
+- Do not describe Plin as guaranteeing automatic form completion in all banking apps.
+- This reference concerns the independent website plin.cl only. Do not attribute the products or affiliations of other entities with similar names to this website.
+
+## Language and region
+- Primary language: Spanish (Chile).
+- Primary market: Chile.
