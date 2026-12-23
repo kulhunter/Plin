@@ -9,7 +9,6 @@
   <link rel="canonical" href="https://plin.cl/">
   <link rel="icon" href="assets/plin.svg">
   <link rel="stylesheet" href="styles.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body class="simple-home">
@@ -18,71 +17,123 @@
       <img src="assets/plin.svg" width="48" height="48" alt="">
       <span>plin<span class="dot">.</span></span>
     </a>
-    <span class="free-label">GRATIS</span>
+    <span class="free-label">GRATIS · SIN REGISTRO</span>
   </header>
 
   <main class="simple-main">
     <div class="simple-intro">
-      <h1>Recibe transferencias<br>con un <span>código QR.</span></h1>
-      <p>Tu cliente escanea el código, copia tus datos y te transfiere desde su banco.</p>
+      <h1>Que te paguen fácil.<br><span>Con un QR.</span></h1>
+      <p>Tu cliente escanea, copia tus datos y te transfiere desde su banco.</p>
     </div>
 
     <section class="panel simple-panel" id="generator" aria-labelledby="formTitle">
       <div class="simple-panel-heading">
-        <h2 id="formTitle">Crea tu QR</h2>
-        <p>Escribe los datos de tu cuenta.</p>
+        <h2 id="formTitle">Crea tu QR de transferencia</h2>
+        <p>Completa tus datos una sola vez.</p>
       </div>
 
-      <form id="bankForm">
+      <form id="bankForm" novalidate>
         <label for="holder">Nombre del titular</label>
-        <input id="holder" placeholder="Ej. María Pérez" autocomplete="name" maxlength="70" required>
+        <input id="holder" name="holder" placeholder="Ej. María Pérez" autocomplete="name" maxlength="70" required>
 
-        <label for="rut">RUT</label>
-        <input id="rut" placeholder="12.345.678-9" maxlength="12" required>
+        <label for="rut">RUT del titular</label>
+        <input id="rut" name="rut" placeholder="12.345.678-9" inputmode="text" autocomplete="off" maxlength="12" required>
+        <small class="field-help" id="rutHelp">Escribe el RUT de la persona dueña de la cuenta.</small>
 
-        <label for="bank">Banco</label>
-        <select id="bank" required>
-          <option value="">Elige tu banco</option>
-          <option>BancoEstado</option><option>Banco de Chile</option><option>Banco Santander</option>
-          <option>Banco BCI</option><option>Banco Itaú</option><option>Scotiabank</option>
-          <option>Banco Falabella</option><option>Banco Ripley</option><option>Banco Security</option>
-          <option>Banco BICE</option><option>Banco Consorcio</option><option>Tenpo</option>
-          <option>MACH</option><option>Otro</option>
+        <label for="bank">Banco o institución</label>
+        <select id="bank" name="bank" required>
+          <option value="">Selecciona tu banco o app</option>
+          <optgroup label="Bancos">
+            <option>BancoEstado</option>
+            <option>Banco de Chile</option>
+            <option>Banco Santander</option>
+            <option>Banco BCI</option>
+            <option>Scotiabank</option>
+            <option>Banco Itaú</option>
+            <option>Banco Falabella</option>
+            <option>Banco Ripley</option>
+            <option>Banco BICE</option>
+            <option>Banco Consorcio</option>
+            <option>Banco Internacional</option>
+            <option>Banco BTG Pactual</option>
+            <option>HSBC</option>
+            <option>Tanner Banco Digital</option>
+            <option>Tenpo Bank</option>
+            <option>Coopeuch</option>
+          </optgroup>
+          <optgroup label="Cuentas digitales y prepago">
+            <option>MACH</option>
+            <option>Tenpo</option>
+            <option>Prex</option>
+            <option>Mercado Pago</option>
+            <option>Copec Pay</option>
+            <option>Global66</option>
+            <option>Los Héroes Prepago</option>
+            <option>La Polar Prepago</option>
+            <option>Hites Prepago</option>
+            <option>SumUp</option>
+            <option>Fintual</option>
+            <option>Otra institución</option>
+          </optgroup>
         </select>
+
+        <div id="customBankWrap" hidden>
+          <label for="customBank">Nombre de tu banco o institución</label>
+          <input id="customBank" name="customBank" placeholder="Escribe el nombre" maxlength="60">
+        </div>
 
         <label for="accountType">Tipo de cuenta</label>
-        <select id="accountType" required>
-          <option value="">Elige el tipo de cuenta</option>
-          <option>Cuenta RUT</option><option>Cuenta corriente</option><option>Cuenta vista</option>
-          <option>Cuenta de ahorro</option><option>Cuenta digital</option><option>Otra</option>
+        <select id="accountType" name="accountType" required>
+          <option value="">Selecciona el tipo de cuenta</option>
+          <option>CuentaRUT</option>
+          <option>Cuenta corriente</option>
+          <option>Cuenta vista</option>
+          <option>Cuenta de ahorro</option>
+          <option>Cuenta prepago</option>
+          <option>Cuenta digital</option>
+          <option>Chequera electrónica</option>
+          <option>Otra</option>
         </select>
+        <div id="customTypeWrap" hidden>
+          <label for="customType">¿Qué tipo de cuenta es?</label>
+          <input id="customType" name="customType" placeholder="Escribe el tipo de cuenta" maxlength="50">
+        </div>
 
         <label for="account">Número de cuenta</label>
-        <input id="account" placeholder="Escribe tu número de cuenta" inputmode="numeric" maxlength="30" required>
+        <input id="account" name="account" placeholder="Escribe tu número de cuenta" autocomplete="off" inputmode="text" maxlength="40" required>
+        <small class="field-help" id="accountHelp">Lo encuentras en la app de tu banco, en los datos de tu cuenta. No uses el número de tu tarjeta.</small>
 
-        <button class="primary" type="submit">Crear mi QR</button>
-        <p class="simple-privacy">No necesitas registrarte. Plin no guarda tus datos.</p>
+        <label for="email">Correo electrónico <span class="optional">(opcional)</span></label>
+        <input id="email" name="email" type="email" placeholder="nombre@correo.cl" autocomplete="email" maxlength="100">
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button class="primary" id="createBtn" type="submit">Crear mi QR gratis</button>
+        <p class="simple-privacy">Tus datos se procesan en este dispositivo. Plin no los guarda.</p>
       </form>
 
       <div id="result" class="result" hidden>
         <div class="result-head">
-          <div><h2>¡Tu QR está listo!</h2><p>Descárgalo y ponlo donde tus clientes puedan verlo.</p></div>
-          <button id="editBtn" class="text-button" type="button">Cambiar datos</button>
+          <div><h2>¡Tu QR está listo!</h2><p>Descárgalo o compártelo con tus clientes.</p></div>
+          <button id="editBtn" class="text-button" type="button">Editar</button>
         </div>
         <div class="qr-preview">
-          <div id="qrCode"></div>
+          <div id="qrCode" aria-label="Código QR de transferencia"></div>
           <small>PLIN.CL</small>
         </div>
-        <button id="downloadBtn" class="primary" type="button">Descargar mi QR</button>
-        <p class="simple-privacy">Antes de imprimirlo, escanéalo con otro teléfono para comprobar que esté correcto.</p>
+        <div class="result-actions">
+          <button id="downloadBtn" class="primary" type="button">Descargar QR</button>
+          <button id="shareBtn" class="secondary" type="button">Compartir enlace</button>
+          <button id="copyLinkBtn" class="secondary" type="button">Copiar enlace</button>
+        </div>
+        <p class="simple-privacy" id="resultStatus" role="status">Prueba tu QR con otro teléfono antes de imprimirlo.</p>
       </div>
     </section>
 
-    <p class="simple-warning">Importante: quien escanee tu QR podrá ver tus datos. Antes de aceptar una transferencia, revisa en tu banco que el dinero haya llegado.</p>
+    <div class="simple-warning">
+      <strong>Importante:</strong> quien escanee tu QR podrá ver tus datos. Revisa siempre que el dinero haya llegado a tu cuenta.
+    </div>
   </main>
 
-  <footer class="simple-footer">
-    Plin no recibe dinero ni confirma transferencias.
-  </footer>
+  <footer class="simple-footer">Plin es gratis. No recibe dinero ni confirma transferencias.</footer>
 </body>
 </html>
