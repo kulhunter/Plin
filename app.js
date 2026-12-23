@@ -146,6 +146,124 @@
     if (raw.length >= 2) $("rut").value = formatRut(raw);
   });
 
+  function normalizeLabel(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
+  function findOption(select, wanted) {
+    const target = normalizeLabel(wanted);
+    return Array.from(select.options).find((option) =>
+      option.value && normalizeLabel(option.value || option.textContent) === target
+    );
+  }
+
+  function parsePastedTransfer(raw) {
+    const lines = String(raw || "").replace(/\r/g, "").split("\n")
+      .map((line) => line.trim()).filter(Boolean);
+    if (lines.length < 2) return null;
+
+    const data = {};
+    const unlabelled = [];
+    const labels = {
+      titular: "holder", nombredeltitular: "holder", nombre: "holder",
+      rut: "rut", banco: "bank", bancoo: "bank", bancoinstitucion: "bank",
+      institucion: "bank", tipodecuenta: "type", tipo: "type",
+      numerodecuenta: "account", cuenta: "account", correo: "email",
+      correoelectronico: "email", email: "email"
+    };
+
+    lines.forEach((line) => {
+      const match = line.match(/^([^:：]+)\s*[:：]\s*(.*)$/);
+      if (!match) {
+        unlabelled.push(line);
+        return;
+      }
+      const key = labels[normalizeLabel(match[1])];
+      if (key && match[2]) data[key] = match[2].trim();
+      else if (!key) unlabelled.push(line);
+    });
+
+    // Mercado Pago shares a plain-text block with name, RUT, institution,
+    // account type, account number and email on separate lines.
+    if (unlabelled.length) {
+      if (!data.holder && unlabelled.length >= 4) data.holder = unlabelled[0];
+      const rutIndex = unlabelled.findIndex((line) => /^RUT\s*:/i.test(line));
+      if (!data.rut && rutIndex >= 0) data.rut = unlabelled[rutIndex].replace(/^RUT\s*:\s*/i, "");
+      if (!data.rut) {
+        const candidate = unlabelled.find((line) => /^\d{1,2}\.?\d{3}\.?\d{3}-?[\dkK]$/.test(line));
+        if (candidate) data.rut = candidate;
+      }
+      const knownBanks = Array.from($("bank").options).map((o) => o.value || o.textContent).filter(Boolean);
+      const bankLine = unlabelled.find((line) => knownBanks.some((bank) =>
+        normalizeLabel(bank) === normalizeLabel(line)
+      ));
+      if (!data.bank && bankLine) data.bank = bankLine;
+      if (!data.type) {
+        const typeLine = unlabelled.find((line) => /^(cuenta\s*(vista|corriente|rut|prepago|digital)|cuenta de ahorro|chequera electronica)$/i.test(line));
+        if (typeLine) data.type = typeLine;
+      }
+      if (!data.account) {
+        const accountLine = unlabelled.find((line) => /^\d{6,20}$/.test(line));
+        if (accountLine) data.account = accountLine;
+      }
+      if (!data.email) {
+        const emailLine = unlabelled.find((line) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(line));
+        if (emailLine) data.email = emailLine;
+      }
+    }
+
+    const recognized = ["holder", "rut", "bank", "type", "account", "email"]
+      .filter((key) => data[key]).length;
+    return recognized >= 2 ? data : null;
+  }
+
+  function applyPastedTransfer(data) {
+    if (data.holder) $("holder").value = data.holder;
+    if (data.rut) $("rut").value = formatRut(data.rut);
+
+    if (data.bank) {
+      const bankOption = findOption($("bank"), data.bank);
+      if (bankOption) {
+        $("bank").value = bankOption.value || bankOption.textContent;
+      } else {
+        $("bank").value = "Otra institución";
+        $("customBank").value = data.bank;
+      }
+    }
+
+    if (data.type) {
+      const typeOption = findOption($("accountType"), data.type);
+      if (typeOption) {
+        $("accountType").value = typeOption.value || typeOption.textContent;
+      } else {
+        $("accountType").value = "Otra";
+        $("customType").value = data.type;
+      }
+    }
+
+    updateConditionalFields();
+    if (data.account && !$("account").readOnly) $("account").value = data.account;
+    if (data.email) $("email").value = data.email;
+    clearError();
+
+    const status = $("pasteStatus");
+    if (status) {
+      const count = ["holder", "rut", "bank", "type", "account", "email"].filter((key) => data[key]).length;
+      status.textContent = "¡Listo! Reconocimos y ordenamos " + count + " datos del texto pegado.";
+      status.hidden = false;
+    }
+  }
+
+  form.addEventListener("paste", (event) => {
+    const pasted = event.clipboardData && event.clipboardData.getData("text");
+    if (!pasted || !/[\n\r]/.test(pasted)) return;
+    const parsed = parsePastedTransfer(pasted);
+    if (!parsed) return;
+    event.preventDefault();
+    applyPastedTransfer(parsed);
+  });
+
   function showError(message) {
     const error = $("formError");
     error.textContent = message;
