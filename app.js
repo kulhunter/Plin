@@ -153,6 +153,7 @@
     if (!$("bank").value) return "Selecciona un banco o institución.";
     if (!data.bank) return "Escribe el nombre de tu banco o institución.";
     if (!$("accountType").value) return "Selecciona el tipo de cuenta.";
+    if (data.type === "CuentaRUT" && $("bank").value !== "BancoEstado") return "La CuentaRUT pertenece a BancoEstado. Selecciona BancoEstado o cambia el tipo de cuenta.";
     if (!data.type) return "Escribe el tipo de cuenta.";
     if (!data.account) return "Escribe el número de cuenta.";
     if (data.email && !$("email").checkValidity()) return "Revisa el formato del correo electrónico.";
