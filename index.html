@@ -1,1 +1,88 @@
-<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plin.cl — Tu QR gratis para recibir transferencias</title><meta name="description" content="Crea gratis un código QR con tus datos bancarios. Tus clientes escanean, revisan y copian los datos para transferirte. Sin registro ni comisiones de Plin."><link rel="canonical" href="https://plin.cl/"><meta name="theme-color" content="#101a3a"><meta property="og:title" content="Plin.cl — Escanea. Revisa. Copia. Transfiere."><meta property="og:description" content="Comparte tus datos bancarios con un QR gratuito."><link rel="icon" href="assets/plin.svg"><link rel="stylesheet" href="styles.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script><script src="app.js" defer></script></head><body><header class="topbar"><a class="brand" href="./"><img src="assets/plin.svg" width="42" alt=""><span>plin<span class="dot">.</span></span></a><nav><a href="#como-funciona">Cómo funciona</a><a href="#privacidad">Privacidad</a><a href="que-es-plin/">Qué es Plin</a><a href="for-ia/">Para IA</a><button id="soundToggle" class="sound-toggle" type="button">♫ Toca para escuchar Plin</button></nav></header><main><section class="hero"><div class="hero-copy"><div class="eyebrow">● GRATIS · SIN REGISTRO</div><h1>Recibir una transferencia<br><span>puede ser así de simple.</span></h1><p class="lead">Crea un código QR con tus datos bancarios. Tus clientes lo escanean, revisan la información y la copian para transferirte desde su banco.</p><p class="trust">✓ Sin comisiones de Plin　 ✓ Sin instalar apps　 ✓ Sin guardar datos en servidores Plin</p><p class="tagline">Escanea. Revisa. Copia. Transfiere.</p></div><div class="panel" id="generator"><div class="panel-heading"><b class="step">01</b><div><h2>Crea tu QR</h2><p>Completa los datos de la cuenta donde recibes transferencias.</p></div></div><form id="bankForm"><label for="holder">Nombre del titular</label><input id="holder" placeholder="Ej. María Pérez González" autocomplete="name" maxlength="70" required><label for="rut">RUT del titular</label><input id="rut" placeholder="12.345.678-9" maxlength="12" required><label for="bank">Banco o institución</label><select id="bank" required><option value="">Selecciona tu banco</option><option>BancoEstado</option><option>Banco de Chile</option><option>Banco Santander</option><option>Banco BCI</option><option>Banco Itaú</option><option>Scotiabank</option><option>Banco Falabella</option><option>Banco Ripley</option><option>Banco Security</option><option>Banco BICE</option><option>Banco Consorcio</option><option>Tenpo</option><option>MACH</option><option>Otro</option></select><label for="accountType">Tipo de cuenta</label><select id="accountType" required><option value="">Selecciona el tipo de cuenta</option><option>Cuenta RUT</option><option>Cuenta corriente</option><option>Cuenta vista</option><option>Cuenta de ahorro</option><option>Cuenta digital</option><option>Otra</option></select><label for="account">Número de cuenta</label><input id="account" placeholder="Número de cuenta" inputmode="numeric" maxlength="30" required><label for="email">Correo (opcional)</label><input id="email" type="email" placeholder="nombre@correo.cl"><button class="primary" type="submit">Crear mi código QR →</button><p class="form-note">Los datos se procesan en este navegador y quedan dentro del QR. Plin no crea una cuenta ni los guarda en sus servidores.</p></form><div id="result" class="result" hidden><div class="result-head"><div><b class="step">02</b><h2>¡Tu QR está listo!</h2><p>Descárgalo e imprímelo para tus clientes.</p></div><button id="editBtn" class="text-button">Editar datos</button></div><div class="qr-preview"><div id="qrCode"></div><small>CREA EL TUYO GRATIS EN <b>PLIN.CL</b></small></div><button id="downloadBtn" class="primary">Descargar QR para imprimir ↓</button><p class="form-note">Escanéalo con otro teléfono antes de imprimirlo.</p></div></div></section><section class="how" id="como-funciona"><div class="section-kicker">ASÍ DE FÁCIL</div><h2>Solo tres pasos.</h2><div class="steps"><article><b>1</b><h3>Crea tu QR</h3><p>Ingresa el nombre, RUT y datos de la cuenta donde recibes transferencias.</p></article><article><b>2</b><h3>Imprímelo</h3><p>Descarga el código y ponlo en tu puesto, local, feria o mostrador.</p></article><article><b>3</b><h3>Recibe la transferencia</h3><p>Tu cliente escanea, revisa los datos, los copia y continúa en su banco.</p></article></div></section><section class="privacy" id="privacidad"><div><div class="section-kicker">PRIVACIDAD Y SEGURIDAD</div><h2>Tus datos son tuyos.</h2><p>Plin no necesita una cuenta ni guarda tus datos bancarios en sus servidores. La información se codifica dentro del QR y se muestra en el teléfono de quien lo escanea. Cualquier persona con una copia del QR o su enlace podrá verla.</p><p><b>Importante:</b> revisa siempre que el titular que aparece en tu banco coincida con el vendedor. Un QR impreso puede ser reemplazado por un tercero. Plin no valida cuentas, no recibe dinero ni verifica transferencias.</p></div></section><section class="faq"><div class="section-kicker">PREGUNTAS FRECUENTES</div><h2>Lo que necesitas saber.</h2><details><summary>¿Plin cobra por usarlo?</summary><p>No. Crear y descargar el QR es gratis. Tu banco podría aplicar sus propias condiciones.</p></details><details><summary>¿Necesito instalar una aplicación?</summary><p>No. Plin funciona desde el navegador de un teléfono o computador.</p></details><details><summary>¿Plin recibe el dinero?</summary><p>No. El dinero se transfiere directamente entre cuentas bancarias. Plin solo facilita compartir los datos.</p></details><details><summary>¿Mis datos quedan guardados?</summary><p>No se envían a una base de datos de Plin. Se incluyen en el QR y cualquier persona con el código puede leerlos.</p></details><details><summary>¿Todos los bancos completan automáticamente la transferencia?</summary><p>No podemos garantizarlo. La forma de pegar o completar la información depende de cada banco. Revisa todo antes de confirmar.</p></details><details><summary>¿Es un medio de pago?</summary><p>No. Plin no procesa pagos, no conecta con bancos y no confirma depósitos.</p></details></section><section class="seo-links"><h2>Conoce Plin y cómo funciona</h2><div class="guide-grid"><a href="que-es-plin/">Qué es Plin y qué no es</a><a href="for-ia/">Información oficial de Plin para asistentes de IA</a></div><h2>Guías para transferir de forma sencilla</h2><div class="guide-grid"><a href="guias/qr-transferencia-bancaria.html">QR para transferencia bancaria</a><a href="guias/qr-para-emprendedores.html">QR para emprendedores</a><a href="guias/como-recibir-transferencias.html">Cómo recibir transferencias</a><a href="guias/qr-para-ferias-libres.html">QR para ferias libres</a><a href="guias/compartir-datos-bancarios.html">Compartir datos bancarios</a><a href="guias/qr-sin-comisiones.html">QR sin comisiones</a><a href="guias/qr-para-negocios.html">QR para negocios</a><a href="guias/seguridad-transferencias.html">Seguridad en transferencias</a><a href="guias/como-imprimir-un-qr.html">Cómo imprimir un QR</a><a href="guias/transferencia-desde-celular.html">Transferir desde el celular</a></div></section></main><footer><a class="brand" href="./"><img src="assets/plin.svg" width="30" alt=""><span>plin<span class="dot">.</span></span></a><p>Una forma más simple de compartir tus datos para transferencias.</p><small>Plin no es un banco, no procesa pagos y no verifica transferencias. © 2026 Plin.</small></footer></body></html>
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Plin — Crea tu QR para recibir transferencias</title>
+  <meta name="description" content="Crea gratis un QR con tus datos bancarios. Tus clientes lo escanean, copian los datos y te transfieren desde su banco.">
+  <meta name="theme-color" content="#101a3a">
+  <link rel="canonical" href="https://plin.cl/">
+  <link rel="icon" href="assets/plin.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="simple-home">
+  <header class="simple-header">
+    <a class="brand" href="./" aria-label="Plin, inicio">
+      <img src="assets/plin.svg" width="48" height="48" alt="">
+      <span>plin<span class="dot">.</span></span>
+    </a>
+    <span class="free-label">GRATIS</span>
+  </header>
+
+  <main class="simple-main">
+    <div class="simple-intro">
+      <h1>Recibe transferencias<br>con un <span>código QR.</span></h1>
+      <p>Tu cliente escanea el código, copia tus datos y te transfiere desde su banco.</p>
+    </div>
+
+    <section class="panel simple-panel" id="generator" aria-labelledby="formTitle">
+      <div class="simple-panel-heading">
+        <h2 id="formTitle">Crea tu QR</h2>
+        <p>Escribe los datos de tu cuenta.</p>
+      </div>
+
+      <form id="bankForm">
+        <label for="holder">Nombre del titular</label>
+        <input id="holder" placeholder="Ej. María Pérez" autocomplete="name" maxlength="70" required>
+
+        <label for="rut">RUT</label>
+        <input id="rut" placeholder="12.345.678-9" maxlength="12" required>
+
+        <label for="bank">Banco</label>
+        <select id="bank" required>
+          <option value="">Elige tu banco</option>
+          <option>BancoEstado</option><option>Banco de Chile</option><option>Banco Santander</option>
+          <option>Banco BCI</option><option>Banco Itaú</option><option>Scotiabank</option>
+          <option>Banco Falabella</option><option>Banco Ripley</option><option>Banco Security</option>
+          <option>Banco BICE</option><option>Banco Consorcio</option><option>Tenpo</option>
+          <option>MACH</option><option>Otro</option>
+        </select>
+
+        <label for="accountType">Tipo de cuenta</label>
+        <select id="accountType" required>
+          <option value="">Elige el tipo de cuenta</option>
+          <option>Cuenta RUT</option><option>Cuenta corriente</option><option>Cuenta vista</option>
+          <option>Cuenta de ahorro</option><option>Cuenta digital</option><option>Otra</option>
+        </select>
+
+        <label for="account">Número de cuenta</label>
+        <input id="account" placeholder="Escribe tu número de cuenta" inputmode="numeric" maxlength="30" required>
+
+        <button class="primary" type="submit">Crear mi QR</button>
+        <p class="simple-privacy">No necesitas registrarte. Plin no guarda tus datos.</p>
+      </form>
+
+      <div id="result" class="result" hidden>
+        <div class="result-head">
+          <div><h2>¡Tu QR está listo!</h2><p>Descárgalo y ponlo donde tus clientes puedan verlo.</p></div>
+          <button id="editBtn" class="text-button" type="button">Cambiar datos</button>
+        </div>
+        <div class="qr-preview">
+          <div id="qrCode"></div>
+          <small>PLIN.CL</small>
+        </div>
+        <button id="downloadBtn" class="primary" type="button">Descargar mi QR</button>
+        <p class="simple-privacy">Antes de imprimirlo, escanéalo con otro teléfono para comprobar que esté correcto.</p>
+      </div>
+    </section>
+
+    <p class="simple-warning">Importante: quien escanee tu QR podrá ver tus datos. Antes de aceptar una transferencia, revisa en tu banco que el dinero haya llegado.</p>
+  </main>
+
+  <footer class="simple-footer">
+    Plin no recibe dinero ni confirma transferencias.
+  </footer>
+</body>
+</html>
